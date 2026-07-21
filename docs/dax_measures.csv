@@ -1,0 +1,443 @@
+CATALOG_NAME;SCHEMA_NAME;CUBE_NAME;MEASURE_NAME;MEASURE_UNIQUE_NAME;MEASURE_CAPTION;MEASURE_GUID;MEASURE_AGGREGATOR;DATA_TYPE;NUMERIC_PRECISION;NUMERIC_SCALE;MEASURE_UNITS;DESCRIPTION;EXPRESSION;MEASURE_IS_VISIBLE;LEVELS_LIST;MEASURE_NAME_SQL_COLUMN_NAME;MEASURE_UNQUALIFIED_CAPTION;MEASUREGROUP_NAME;MEASURE_DISPLAY_FOLDER;DEFAULT_FORMAT_STRING
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Egressos C/ Êxito";"[Measures].[Egressos C/ Êxito]";"Egressos C/ Êxito";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, 
+                   Dados[Desc_Sit_Matricula] IN {""Concluído"", ""Formado""}))";True;"";"Egressos C/ Êxito";"Egressos C/ Êxito";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Egressos S/ Êxito";"[Measures].[Egressos S/ Êxito]";"Egressos S/ Êxito";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[Desc_Sit_Matricula] IN {""Abandono"", ""Transferido Externo"", ""Transferido Interno"", ""Cancelado Voluntariamente"", ""Cancelado Compulsoriamente"", ""Não Concluído"", ""Transferido SUAP""}))";True;"";"Egressos S/ Êxito";"Egressos S/ Êxito";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Matriculados";"[Measures].[Matriculados]";"Matriculados";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[Desc_Sit_Matricula] IN {""Matriculado"", ""Aguardando Colação de Grau"", ""Aguardando ENADE"", ""Intercâmbio"", ""Vínculo Institucional"", ""Estagiario (Concludente)"", ""Projeto Final (Concludente)"", ""Concludente"", ""Trancado""}))";True;"";"Matriculados";"Matriculados";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"PCT_Concluintes";"[Measures].[PCT_Concluintes]";"PCT_Concluintes";;0;5;65535;-1;"";"";"DIVIDE([Egressos C/ Êxito], [Ingressantes])";True;"";"PCT_Concluintes";"PCT_Concluintes";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Ingressantes";"[Measures].[Ingressantes]";"Ingressantes";;0;20;65535;-1;"";"";"COUNT(Dados[cod_matricula])";True;"";"Ingressantes";"Ingressantes";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"PCT_Egressos";"[Measures].[PCT_Egressos]";"PCT_Egressos";;0;5;65535;-1;"";"";"DIVIDE([Egressos S/ Êxito], [Ingressantes])";True;"";"PCT_Egressos";"PCT_Egressos";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"PCT_Ingressantes";"[Measures].[PCT_Ingressantes]";"PCT_Ingressantes";;0;5;65535;-1;"";"";"DIVIDE([Ingressantes],100)";True;"";"PCT_Ingressantes";"PCT_Ingressantes";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"PCT_Matriculados";"[Measures].[PCT_Matriculados]";"PCT_Matriculados";;0;5;65535;-1;"";"";"DIVIDE([Matriculados], [Ingressantes])";True;"";"PCT_Matriculados";"PCT_Matriculados";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relacao_Concluintes_Ingressantes";"[Measures].[Relacao_Concluintes_Ingressantes]";"Relacao_Concluintes_Ingressantes";;0;5;65535;-1;"";"";"[Egressos C/ Êxito]/[Ingressantes]";True;"";"Relacao_Concluintes_Ingressantes";"Relacao_Concluintes_Ingressantes";"Medidas_Organizadas";"";"0.00"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Cor";"[Measures].[Moda_Cor]";"Moda_Cor";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Cor] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Cor]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Cor] 
+)";True;"";"Moda_Cor";"Moda_Cor";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Sexo";"[Measures].[Moda_Sexo]";"Moda_Sexo";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[sexo] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[sexo]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[sexo]
+)";True;"";"Moda_Sexo";"Moda_Sexo";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Idade";"[Measures].[Moda_Idade]";"Moda_Idade";;0;20;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Idade] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Idade]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Idade]
+)";True;"";"Moda_Idade";"Moda_Idade";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Escola_De_Origem";"[Measures].[Moda_Escola_De_Origem]";"Moda_Escola_De_Origem";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Tipo_Escola_Origem] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Tipo_Escola_Origem]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Tipo_Escola_Origem]
+)";True;"";"Moda_Escola_De_Origem";"Moda_Escola_De_Origem";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Curso";"[Measures].[Moda_Curso]";"Moda_Curso";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[desc_curso] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[desc_curso]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[desc_curso]
+)";True;"";"Moda_Curso";"Moda_Curso";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Cota";"[Measures].[Moda_Cota]";"Moda_Cota";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Cota] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Cota]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Cota]
+)";True;"";"Moda_Cota";"Moda_Cota";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Necessidades_Especiais";"[Measures].[Moda_Necessidades_Especiais]";"Moda_Necessidades_Especiais";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[necessidades_especiais] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[necessidades_especiais]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[necessidades_especiais]
+)";True;"";"Moda_Necessidades_Especiais";"Moda_Necessidades_Especiais";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Estado_Civil";"[Measures].[Moda_Estado_Civil]";"Moda_Estado_Civil";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Estado_Civil] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Estado_Civil]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Estado_Civil]
+)";True;"";"Moda_Estado_Civil";"Moda_Estado_Civil";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Turno";"[Measures].[Moda_Turno]";"Moda_Turno";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Turno] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Turno]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Turno] 
+)";True;"";"Moda_Turno";"Moda_Turno";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Modalidade";"[Measures].[Moda_Modalidade]";"Moda_Modalidade";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Modalidade_Curso] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Modalidade_Curso]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Modalidade_Curso]
+)";True;"";"Moda_Modalidade";"Moda_Modalidade";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Renda_Familiar";"[Measures].[Moda_Renda_Familiar]";"Moda_Renda_Familiar";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_renda_familiar] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_renda_familiar]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_renda_familiar]
+)";True;"";"Moda_Renda_Familiar";"Moda_Renda_Familiar";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Renda_Per_Capita";"[Measures].[Moda_Renda_Per_Capita]";"Moda_Renda_Per_Capita";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Renda_Per_Capita] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Renda_Per_Capita]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Desc_Renda_Per_Capita]
+)";True;"";"Moda_Renda_Per_Capita";"Moda_Renda_Per_Capita";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Profissao";"[Measures].[Moda_Profissao]";"Moda_Profissao";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Profissao] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Profissao]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Profissao]
+)";True;"";"Moda_Profissao";"Moda_Profissao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Nacionalidade";"[Measures].[Moda_Nacionalidade]";"Moda_Nacionalidade";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[DESC_NACIONALIDADE] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[DESC_NACIONALIDADE]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[DESC_NACIONALIDADE]
+)";True;"";"Moda_Nacionalidade";"Moda_Nacionalidade";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Naturalidade";"[Measures].[Moda_Naturalidade]";"Moda_Naturalidade";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Desc_Naturalidade] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Desc_Naturalidade] ) )
+        ),
+        [Frequency],
+        0
+    ),
+   Dados[Desc_Naturalidade]
+)";True;"";"Moda_Naturalidade";"Moda_Naturalidade";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Residencia";"[Measures].[Moda_Residencia]";"Moda_Residencia";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Cidade Residência] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Cidade Residência]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Cidade Residência]
+)";True;"";"Moda_Residencia";"Moda_Residencia";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Forma_De_Ingresso";"[Measures].[Moda_Forma_De_Ingresso]";"Moda_Forma_De_Ingresso";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Forma de Ingresso] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Forma de Ingresso]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Forma de Ingresso]
+)";True;"";"Moda_Forma_De_Ingresso";"Moda_Forma_De_Ingresso";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Grau_De_Instrucao";"[Measures].[Moda_Grau_De_Instrucao]";"Moda_Grau_De_Instrucao";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Cod_Grau_Instrucao] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Cod_Grau_Instrucao]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Cod_Grau_Instrucao]
+)";True;"";"Moda_Grau_De_Instrucao";"Moda_Grau_De_Instrucao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Nivel_Ensino";"[Measures].[Moda_Nivel_Ensino]";"Moda_Nivel_Ensino";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[Nivel_Ensino] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[Nivel_Ensino]  ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[Nivel_Ensino]
+)";True;"";"Moda_Nivel_Ensino";"Moda_Nivel_Ensino";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Bolsa_Escola";"[Measures].[Moda_Bolsa_Escola]";"Moda_Bolsa_Escola";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[BOLSA_ESCOLA] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[BOLSA_ESCOLA]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[BOLSA_ESCOLA]
+)";True;"";"Moda_Bolsa_Escola";"Moda_Bolsa_Escola";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Moda_Bolsa_Família";"[Measures].[Moda_Bolsa_Família]";"Moda_Bolsa_Família";;0;130;65535;-1;"";"";"MINX (
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            VALUES ( Dados[BOLSA_FAMILIA] ),
+            ""Frequency"", CALCULATE ( COUNT ( Dados[BOLSA_FAMILIA]   ) )
+        ),
+        [Frequency],
+        0
+    ),
+    Dados[BOLSA_FAMILIA]
+)";True;"";"Moda_Bolsa_Família";"Moda_Bolsa_Família";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Razao_Feminino_Masculino";"[Measures].[Razao_Feminino_Masculino]";"Razao_Feminino_Masculino";;0;5;65535;-1;"";"";"IFERROR([QTD_Feminino] / [QTD_Masculino], 0)";True;"";"Razao_Feminino_Masculino";"Razao_Feminino_Masculino";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Feminino";"[Measures].[QTD_Feminino]";"QTD_Feminino";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[sexo] IN {""F""}))";True;"";"QTD_Feminino";"QTD_Feminino";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Masculino";"[Measures].[QTD_Masculino]";"QTD_Masculino";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[sexo] IN {""M""}))";True;"";"QTD_Masculino";"QTD_Masculino";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"media_idade";"[Measures].[media_idade]";"media_idade";;0;5;65535;-1;"";"";"AVERAGE(Dados[Idade])";True;"";"media_idade";"media_idade";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Bolsa_Familia";"[Measures].[QTD_Bolsa_Familia]";"QTD_Bolsa_Familia";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[BOLSA_FAMILIA] IN {""Sim""}))";True;"";"QTD_Bolsa_Familia";"QTD_Bolsa_Familia";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Acumulado_PCT_Egressos";"[Measures].[Acumulado_PCT_Egressos]";"Acumulado_PCT_Egressos";;0;5;65535;-1;"";"";"CALCULATE(
+	[PCT_Egressos],
+	FILTER(
+		ALLSELECTED('dCalendario'[Data].[Ano]),
+		ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+	)
+)";True;"";"Acumulado_PCT_Egressos";"Acumulado_PCT_Egressos";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Acumulado_PCT_Concluintes";"[Measures].[Acumulado_PCT_Concluintes]";"Acumulado_PCT_Concluintes";;0;5;65535;-1;"";"";"CALCULATE(
+	[PCT_Concluintes],
+	FILTER(
+		ALLSELECTED('dCalendario'[Data].[Ano]),
+		ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+	)
+)";True;"";"Acumulado_PCT_Concluintes";"Acumulado_PCT_Concluintes";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Acumulado_PCT_matriculados";"[Measures].[Acumulado_PCT_matriculados]";"Acumulado_PCT_matriculados";;0;5;65535;-1;"";"";"CALCULATE(
+	[PCT_Matriculados],
+	FILTER(
+		ALLSELECTED('dCalendario'[Data].[Ano]),
+		ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+	)
+)";True;"";"Acumulado_PCT_matriculados";"Acumulado_PCT_matriculados";"Medidas_Organizadas";"";"0.00%;-0.00%;0.00%"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_concluintes_Ano_Anterior";"[Measures].[QTD_concluintes_Ano_Anterior]";"QTD_concluintes_Ano_Anterior";;0;20;65535;-1;"";"";"CALCULATE([Egressos S/ Êxito], PREVIOUSYEAR(dCalendario[Data]))";True;"";"QTD_concluintes_Ano_Anterior";"QTD_concluintes_Ano_Anterior";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"% anterior Concluintes";"[Measures].[% anterior Concluintes]";"% anterior Concluintes";;0;5;65535;-1;"";"";"divide([Egressos C/ Êxito]-[QTD_concluintes_Ano_Anterior],[Egressos C/ Êxito],0)";True;"";"% anterior Concluintes";"% anterior Concluintes";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Ingressantes_Ano_Anterior";"[Measures].[QTD_Ingressantes_Ano_Anterior]";"QTD_Ingressantes_Ano_Anterior";;0;20;65535;-1;"";"";"CALCULATE([Ingressantes], PREVIOUSYEAR(dCalendario[Data]))";True;"";"QTD_Ingressantes_Ano_Anterior";"QTD_Ingressantes_Ano_Anterior";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_egressos_Ano_Anterior";"[Measures].[QTD_egressos_Ano_Anterior]";"QTD_egressos_Ano_Anterior";;0;20;65535;-1;"";"";"BLANK()";True;"";"QTD_egressos_Ano_Anterior";"QTD_egressos_Ano_Anterior";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_mulheres_Ano_Anterior";"[Measures].[QTD_mulheres_Ano_Anterior]";"QTD_mulheres_Ano_Anterior";;0;20;65535;-1;"";"";"CALCULATE([QTD_Feminino], PREVIOUSYEAR(dCalendario[Data]))";True;"";"QTD_mulheres_Ano_Anterior";"QTD_mulheres_Ano_Anterior";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"% anterior Egressos";"[Measures].[% anterior Egressos]";"% anterior Egressos";;0;5;65535;-1;"";"";"divide([Egressos S/ Êxito]-[QTD_egressos_Ano_Anterior],[Egressos S/ Êxito],0)";True;"";"% anterior Egressos";"% anterior Egressos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"% anterior matriculados";"[Measures].[% anterior matriculados]";"% anterior matriculados";;0;5;65535;-1;"";"";"divide([Matriculados]-[QTD_Matriculados_Ano_Anterior],[Matriculados],0)";True;"";"% anterior matriculados";"% anterior matriculados";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"% anterior mulheres";"[Measures].[% anterior mulheres]";"% anterior mulheres";;0;5;65535;-1;"";"";"divide([QTD_Feminino]-[QTD_mulheres_Ano_Anterior],[QTD_Feminino],0)";True;"";"% anterior mulheres";"% anterior mulheres";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Media_Concluintes_Variacao";"[Measures].[Media_Concluintes_Variacao]";"Media_Concluintes_Variacao";;0;5;65535;-1;"";"";"([Acumulado_PCT_Concluintes]/COUNT(dCalendario[Ano]))*100";True;"";"Media_Concluintes_Variacao";"Media_Concluintes_Variacao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Deficientes";"[Measures].[QTD_Deficientes]";"QTD_Deficientes";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[necessidades_especiais] IN {""Visual"",
+""Física"",
+""Auditiva, Visual"",
+""Transtorno do Espectro Autista"",
+""Baixa Visão"",
+""Intelectual"",
+""Outras Deficiências/Necessidades"",
+""Auditiva"",
+""Múltipla"",
+""Mental"",
+""Outras Deficiências/Necessidades, Visual"",
+""Intelectual, Transtorno do Espectro Autista"",
+""Baixa Visão, Visual"",
+""Altas Habilidades / Superdotação"",
+""Auditiva, Surdez"",
+""Surdez"",
+""Física, Intelectual"",
+""Baixa Visão, Surdez"",
+""Auditiva, Baixa Visão"",
+""Visão Monocular"",
+""Física, Outras Deficiências/Necessidades"",
+""Física, Transtorno do Espectro Autista"",
+""Auditiva, Outras Deficiências/Necessidades, Visual"",
+""Altas Habilidades / Superdotação, Visual"",
+""Condutas Típicas"",
+""Cegueira"",
+""Auditiva, Condutas Típicas"",
+""Múltipla, Transtorno do Espectro Autista"",
+""Condutas Típicas, Visual"",
+""Auditiva, Outras Deficiências/Necessidades"",
+""Mental, Outras Deficiências/Necessidades, Visual"",
+""Física, Múltipla"",
+""Física, Visual"",
+""Mental, Visual"",
+""Física, Outras Deficiências/Necessidades, Visual"",
+""Baixa Visão, Múltipla"",
+""Baixa Visão, Outras Deficiências/Necessidades, Visual"",
+""Auditiva, Física"",
+""Síndrome de RETT"",
+""Múltipla, Visual"",
+""Intelectual, Outras Deficiências/Necessidades"",
+""Mental, Outras Deficiências/Necessidades"",
+""Baixa Visão, Cegueira"",
+""Cegueira, Visual"",
+""Baixa Visão, Outras Deficiências/Necessidades"",
+""Física, Múltipla, Visual"",
+""Baixa Visão, Transtorno do Espectro Autista"",
+""Baixa Visão, Física"",
+""Síndrome de Asperger"",
+""Transtorno Desintegrativo da Infância"",
+""Auditiva, Intelectual""
+}))";True;"";"QTD_Deficientes";"QTD_Deficientes";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Não_Deficientes";"[Measures].[QTD_Não_Deficientes]";"QTD_Não_Deficientes";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[necessidades_especiais] IN {""Nenhuma""}))";True;"";"QTD_Não_Deficientes";"QTD_Não_Deficientes";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relação Deficiente/Não deficiente";"[Measures].[Relação Deficiente/Não deficiente]";"Relação Deficiente/Não deficiente";;0;5;65535;-1;"";"";"iferror([QTD_Deficientes]/[QTD_Não_Deficientes], 0)";True;"";"Relação Deficiente/Não deficiente";"Relação Deficiente/Não deficiente";"Medidas_Organizadas";"";"0.00"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Brancos";"[Measures].[QTD_Brancos]";"QTD_Brancos";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[Desc_Cor] IN {""Branca""}))";True;"";"QTD_Brancos";"QTD_Brancos";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Não_Brancos";"[Measures].[QTD_Não_Brancos]";"QTD_Não_Brancos";;0;20;65535;-1;"";"";"COUNTROWS(FILTER(Dados, Dados[Desc_Cor] IN {""Parda"",
+""Amarela"",
+""Indígena"",
+""Preta""
+}))";True;"";"QTD_Não_Brancos";"QTD_Não_Brancos";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relação Não branco/Brancos";"[Measures].[Relação Não branco/Brancos]";"Relação Não branco/Brancos";;0;5;65535;-1;"";"";"iferror([QTD_Brancos]/[QTD_Não_Brancos],0)";True;"";"Relação Não branco/Brancos";"Relação Não branco/Brancos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Curso";"[Measures].[QTD_Curso]";"QTD_Curso";;0;20;65535;-1;"";"";"DISTINCTCOUNT(Dados[desc_curso])";True;"";"QTD_Curso";"QTD_Curso";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_IES";"[Measures].[QTD_IES]";"QTD_IES";;0;20;65535;-1;"";"";"DISTINCTCOUNT(Dados[Desc_Instituicao])";True;"";"QTD_IES";"QTD_IES";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relação Curso/IES";"[Measures].[Relação Curso/IES]";"Relação Curso/IES";;0;5;65535;-1;"";"";"[QTD_Curso]/[QTD_IES]";True;"";"Relação Curso/IES";"Relação Curso/IES";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relacao_Egressos_Ingressantes";"[Measures].[Relacao_Egressos_Ingressantes]";"Relacao_Egressos_Ingressantes";;0;5;65535;-1;"";"";"iferror([Egressos S/ Êxito]/[Ingressantes],0)";True;"";"Relacao_Egressos_Ingressantes";"Relacao_Egressos_Ingressantes";"Medidas_Organizadas";"";"0.00"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"ultimo_ano_concluintes";"[Measures].[ultimo_ano_concluintes]";"ultimo_ano_concluintes";;0;5;65535;-1;"";"";"VAR UltimoAnoSelecionado = 
+    LASTNONBLANK(
+        'dCalendario'[Data].[Ano],
+        CALCULATE(
+            [PCT_Concluintes],
+            FILTER(
+                ALLSELECTED('dCalendario'[Data].[Ano]),
+                ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+            )
+        )
+    )
+RETURN
+CALCULATE(
+    [% anterior Concluintes],
+    'dCalendario'[Data].[Ano] = UltimoAnoSelecionado
+)";True;"";"ultimo_ano_concluintes";"ultimo_ano_concluintes";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Media_Egressos_Variacao";"[Measures].[Media_Egressos_Variacao]";"Media_Egressos_Variacao";;0;5;65535;-1;"";"";"([Acumulado_PCT_Egressos]/COUNT(dCalendario[Ano]))*100";True;"";"Media_Egressos_Variacao";"Media_Egressos_Variacao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"ultimo_ano_egressos";"[Measures].[ultimo_ano_egressos]";"ultimo_ano_egressos";;0;5;65535;-1;"";"";"VAR UltimoAnoSelecionado = 
+    LASTNONBLANK(
+        'dCalendario'[Data].[Ano],
+        CALCULATE(
+            [PCT_Egressos],
+            FILTER(
+                ALLSELECTED('dCalendario'[Data].[Ano]),
+                ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+            )
+        )
+    )
+RETURN
+CALCULATE(
+    [% anterior Egressos],
+    'dCalendario'[Data].[Ano] = UltimoAnoSelecionado
+)";True;"";"ultimo_ano_egressos";"ultimo_ano_egressos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Media_matriculados_Variacao";"[Measures].[Media_matriculados_Variacao]";"Media_matriculados_Variacao";;0;5;65535;-1;"";"";"([Acumulado_PCT_matriculados]/COUNT(dCalendario[Ano]))*100";True;"";"Media_matriculados_Variacao";"Media_matriculados_Variacao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"ultimo_ano_matriculados";"[Measures].[ultimo_ano_matriculados]";"ultimo_ano_matriculados";;0;5;65535;-1;"";"";"VAR UltimoAnoSelecionado = 
+    LASTNONBLANK(
+        'dCalendario'[Data].[Ano],
+        CALCULATE(
+            [PCT_Matriculados],
+            FILTER(
+                ALLSELECTED('dCalendario'[Data].[Ano]),
+                ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+            )
+        )
+    )
+RETURN
+CALCULATE(
+    [% anterior matriculados],
+    'dCalendario'[Data].[Ano] = UltimoAnoSelecionado
+)";True;"";"ultimo_ano_matriculados";"ultimo_ano_matriculados";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_Matriculados_Ano_Anterior";"[Measures].[QTD_Matriculados_Ano_Anterior]";"QTD_Matriculados_Ano_Anterior";;0;20;65535;-1;"";"";"CALCULATE([Matriculados], PREVIOUSYEAR(dCalendario[Data]))";True;"";"QTD_Matriculados_Ano_Anterior";"QTD_Matriculados_Ano_Anterior";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"PCT_cursos";"[Measures].[PCT_cursos]";"PCT_cursos";;0;5;65535;-1;"";"";"DIVIDE([QTD_Curso],100)";True;"";"PCT_cursos";"PCT_cursos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Acumulado_PCT_curso";"[Measures].[Acumulado_PCT_curso]";"Acumulado_PCT_curso";;0;5;65535;-1;"";"";"CALCULATE(
+	[PCT_cursos],
+	FILTER(
+		ALLSELECTED('dCalendario'[Data].[Ano]),
+		ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+	)
+)";True;"";"Acumulado_PCT_curso";"Acumulado_PCT_curso";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Media_cursos_Variacao";"[Measures].[Media_cursos_Variacao]";"Media_cursos_Variacao";;0;5;65535;-1;"";"";"([Acumulado_PCT_curso]/COUNT(dCalendario[Ano]))*100";True;"";"Media_cursos_Variacao";"Media_cursos_Variacao";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"ultimo_ano_cursos";"[Measures].[ultimo_ano_cursos]";"ultimo_ano_cursos";;0;5;65535;-1;"";"";"VAR UltimoAnoSelecionado = 
+    LASTNONBLANK(
+        'dCalendario'[Data].[Ano],
+        CALCULATE(
+            [PCT_cursos],
+            FILTER(
+                ALLSELECTED('dCalendario'[Data].[Ano]),
+                ISONORAFTER('dCalendario'[Data].[Ano], MAX('dCalendario'[Data].[Ano]), DESC)
+            )
+        )
+    )
+RETURN
+CALCULATE(
+    [% anterior cursos],
+'dCalendario'[Data].[Ano] = UltimoAnoSelecionado
+)";True;"";"ultimo_ano_cursos";"ultimo_ano_cursos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"QTD_curso_Ano_Anterior";"[Measures].[QTD_curso_Ano_Anterior]";"QTD_curso_Ano_Anterior";;0;20;65535;-1;"";"";"CALCULATE([QTD_Curso], PREVIOUSYEAR(dCalendario[Data]))";True;"";"QTD_curso_Ano_Anterior";"QTD_curso_Ano_Anterior";"Medidas_Organizadas";"";"0"
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"% anterior cursos";"[Measures].[% anterior cursos]";"% anterior cursos";;0;5;65535;-1;"";"";"divide([QTD_Curso]-[QTD_curso_Ano_Anterior],[QTD_Curso],0)";True;"";"% anterior cursos";"% anterior cursos";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"Relação Matriculados/Ingressantes";"[Measures].[Relação Matriculados/Ingressantes]";"Relação Matriculados/Ingressantes";;0;5;65535;-1;"";"";"iferror([Matriculados]/[Ingressantes], 0)";True;"";"Relação Matriculados/Ingressantes";"Relação Matriculados/Ingressantes";"Medidas_Organizadas";"";""
+"2b85dc51-9838-4fa4-bf06-4d84040fe539";"";"Model";"__Default measure";"[Measures].[__Default measure]";"__Default measure";;127;12;65535;-1;"";"";"1";False;"";"__Default measure";"__Default measure";"";"";""
